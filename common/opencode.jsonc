@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Limite la taille des images chargées par l'outil `read` avant envoi au modèle.
+  // Cause du crash de la session TADx (2026-11-08) : ~1,5 Mo de base64 d'images
+  // accumulés dans l'historique -> l'endpoint OVHcloud coupait le stream sans
+  // finish_reason et la session n'était plus réutilisable.
+  "media": {
+    "image": {
+      "auto_resize": true,
+      "max_width": 1024,
+      "max_height": 1024,
+      "max_base64_bytes": 524288
+    }
+  },
+
+  // Compacte un peu plus tôt que le défaut (15 %) pour laisser plus de marge.
+  "compaction": {
+    "auto": true,
+    "buffer": "25%"
+  },
+
+  // Demande l'accord avant TOUTE commande shell (brew, npm, curl, rm, ...).
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" }
+  ]
+}
