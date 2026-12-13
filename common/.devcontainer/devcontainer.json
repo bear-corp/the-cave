@@ -8,7 +8,10 @@
 	},
 	"features": {
 		"ghcr.io/jsburckhardt/devcontainer-features/bat:1": {},
-		"ghcr.io/devcontainers/features/docker-in-docker:2": {}
+		"ghcr.io/devcontainers/features/docker-in-docker:2": {},
+		"ghcr.io/devcontainers-extra/features/opencode:1": {
+			"version": "latest"
+		}
 	},
 	"mounts": [
 		{ "source": "zsh-history", "target": "/home/vscode/commandhistory", "type": "volume" }
